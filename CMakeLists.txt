@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(rtos C ASM)
+file(GLOB SRC kernel/*.c hal/*.c arch/*/*.S examples/*.c)
+add_executable(rtos.elf ${SRC})
+# deploy target (placeholder)
+add_custom_target(deploy COMMAND echo "flash rtos.bin to device")

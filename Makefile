@@ -1,4 +1,5 @@
+PORT ?= /dev/ttyUSB0
 all:
 	cmake -S . -B build && cmake --build build
 upload:
-	cmake --build build --target deploy
+	esptool.py --port $(PORT) write_flash 0x0 build/rtos.bin

@@ -15,3 +15,6 @@ void hal_eeprom_write(int addr, uint8_t val){ (void)addr; (void)val; }
 
 void hal_webserver_start(int port){ (void)port; }
 void hal_webserver_stop(void){}
+
+void hal_init(void){}
+void hal_timer_init(uint32_t hz){ (void)hz; }

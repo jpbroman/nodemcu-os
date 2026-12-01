@@ -5,3 +5,7 @@ void hal_pin_mode(int pin, int mode){
 }
 int hal_pin_read(int pin){ return (GPIO_IN >> pin) & 1; }
 void hal_gpio_write(int pin, int val){ if(val) GPIO_OUT_SET = (1<<pin); else GPIO_OUT_CLEAR = (1<<pin); }
+
+void hal_serial_init(int baud){ (void)baud; }
+int hal_serial_read(void){ return -1; }
+void hal_serial_write(char c){ (void)c; }

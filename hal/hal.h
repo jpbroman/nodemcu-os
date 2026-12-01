@@ -12,3 +12,7 @@ void hal_pin_mode(int pin, int mode);
 void hal_serial_init(int baud);
 int hal_serial_read(void);
 void hal_serial_write(char c);
+
+/* EEPROM */
+uint8_t hal_eeprom_read(int addr);
+void hal_eeprom_write(int addr, uint8_t val);

@@ -1,3 +1,4 @@
+#include <string.h>
 #include "hal/hal.h"
 static void puts(const char*s){ while(*s) hal_serial_write(*s++); }
 static int read_line(char*buf,int n){

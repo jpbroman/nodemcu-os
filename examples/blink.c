@@ -18,7 +18,7 @@ int main(void){
             led_on=1; led_start=ticks;
             const char* on="LED on\r\n"; for(const char*p=on;*p;p++) hal_serial_write(*p);
         }
-        if(led_on && (ticks-led_start)>=20){
+        if(led_on && (ticks-led_start)>=200){
             hal_gpio_write(13,0);
             led_on=0;
             const char* off="LED off\r\n"; for(const char*p=off;*p;p++) hal_serial_write(*p);

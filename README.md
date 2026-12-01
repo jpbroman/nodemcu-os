@@ -20,3 +20,10 @@ cmake -S . -B build
 cmake --build build
 cmake --build build --target deploy
 ```
+
+## Examples
+- examples/blink.c: HAL functions usage
+- examples/web.c: simple web server
+
+## Tests
+- tests/test_hal.c

@@ -2,8 +2,8 @@
 int main(void){
     hal_init(); hal_serial_init(115200);
     hal_pin_mode(13,1);
-    int ticks=0;
-    int led_on=0, led_start=0;
+    long ticks=0;
+    int led_on=0; long led_start=0;
     for(;;){
         if(ticks%30==0){
             const char* msg="tick "; for(const char*p=msg;*p;p++) hal_serial_write(*p);

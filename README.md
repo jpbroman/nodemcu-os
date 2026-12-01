@@ -27,3 +27,10 @@ cmake --build build --target deploy
 
 ## Tests
 - tests/test_hal.c
+
+## Running examples
+Compile with example source:
+```sh
+xtensa-lx106-elf-gcc -I. kernel/*.c hal/*.c arch/esp8266/*.S examples/web.c -o build/web.elf
+```
+Flash and monitor serial.

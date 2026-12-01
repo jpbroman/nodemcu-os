@@ -13,3 +13,10 @@ xtensa-lx106-elf-objcopy -O binary build/rtos.elf build/rtos.bin
 esptool.py --port /dev/ttyUSB0 write_flash 0x0 build/rtos.bin
 ```
 Then reset NodeMCU.
+
+## Build (CMake)
+```sh
+cmake -S . -B build
+cmake --build build
+cmake --build build --target deploy
+```

@@ -1,5 +1,6 @@
-#include <string.h>
+#include "os.h"
 #include "hal/hal.h"
+#include <string.h>
 static void puts(const char*s){ while(*s) hal_serial_write(*s++); }
 static int read_line(char*buf,int n){
     int i=0; char c;
@@ -13,8 +14,8 @@ static int read_line(char*buf,int n){
     buf[i]=0;
     return i;
 }
-int main(void){
-    hal_init(); hal_serial_init(115200);
+static void adv_task(void* arg){
+    (void)arg;
     char buf[64];
     puts("Poor boy seeks treasure.\r\nChoose path (left/right): ");
     read_line(buf,64);
@@ -30,5 +31,12 @@ int main(void){
             else puts("Miss treasure.\r\n");
         } else puts("Captured.\r\n");
     }
+    for(;;) os_yield();
+}
+int main(void){
+    hal_init(); hal_serial_init(115200);
+    static uint8_t st[512];
+    os_task_create(adv_task,NULL,st,sizeof(st),1);
+    os_start();
     return 0;
 }

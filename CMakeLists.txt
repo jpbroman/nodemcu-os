@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(rtos C ASM)
-include_directories(${CMAKE_CURRENT_SOURCE_DIR})
+include_directories(${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/kernel ${CMAKE_CURRENT_SOURCE_DIR}/hal)
 file(GLOB SRC kernel/*.c hal/*.c arch/*/*.S examples/*.c)
 add_executable(rtos.elf ${SRC})
 # deploy target (placeholder)

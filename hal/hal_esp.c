@@ -12,3 +12,6 @@ void hal_serial_write(char c){ (void)c; }
 
 uint8_t hal_eeprom_read(int addr){ (void)addr; return 0; }
 void hal_eeprom_write(int addr, uint8_t val){ (void)addr; (void)val; }
+
+void hal_webserver_start(int port){ (void)port; }
+void hal_webserver_stop(void){}

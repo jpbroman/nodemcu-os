@@ -16,3 +16,7 @@ void hal_serial_write(char c);
 /* EEPROM */
 uint8_t hal_eeprom_read(int addr);
 void hal_eeprom_write(int addr, uint8_t val);
+
+/* simple web server (ESP8266) */
+void hal_webserver_start(int port);
+void hal_webserver_stop(void);
